@@ -1,0 +1,60 @@
+flow of project
+
+# run 
+uv run fastapi dev apps/sam.py
+python -m apps.database.check
+
+
+# from sqlalchemy import create_engine
+# from sqlalchemy.orm import sessionmaker,DeclarativeBase
+# from apps.core.config import settings
+
+
+from sqlalchemy import create_engine
+from sqlalchemy.orm import sessionmaker,DeclarativeBase
+from apps.core.config import settings
+
+# create database engine  --> it maanages the overall connection 
+# object used to communicate with db # commmmunication 
+engine=create_engine( # manages database connection and connectivity
+    settings.database_url,pool_pre_ping=True
+)
+
+# create database sessions for doing transactions and stuff like CRUD operation
+#   autocommit=False, # controlling the autocommit after  doing operation false so afai garnu parxa 
+#     autoflush=False # flush for example if we insert something it sent to db but transaction is not yet commited
+
+# A flush sends pending SQL operations to the database within the current transaction, but it does NOT commit that transaction.
+
+# That's an important distinction:
+
+# Flush = Send pending SQL statements.
+
+# Commit = Make the transaction permanent.
+
+sessionlocal=sessionmaker( # lets us perform db operations such as CRUD operation
+    bind=engine,
+    autoflush=False,
+    autocommit=False
+)
+
+# base class for database models
+class Base(DeclarativeBase):  # we can define db table columns here  sqlalchemy uses it to inherit db tables
+    pass
+
+
+
+
+
+
+# pool_pref=Request 1 needs a database connection.
+
+# SQLAlchemy takes connection A from the pool.
+
+# Request 1 executes its query.
+
+# Request 1 finishes and returns connection A to the pool.
+
+# Request 2 can reuse connection A.
+
+# Important: Returning a connection to the pool does not normally close the actual database connection. It makes it available for reuse.

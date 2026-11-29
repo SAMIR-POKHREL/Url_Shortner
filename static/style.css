@@ -1,0 +1,180 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    font-family: Arial, sans-serif;
+    background-color: #f8fafc;
+    color: #1e293b;
+    min-height: 100vh;
+}
+
+header{
+    /* padding: 2rem; */
+    padding: 2rem 8%;
+    border-bottom:0.5rem solid #e2e8f0;
+    background:white;
+}
+
+header h2{
+    font-size: 2rem;
+    color: #2563eb;
+}
+
+main{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 80vh;
+    padding: 3rem;
+}
+
+.hero{
+    width: 100%;
+    text-align: center;
+    max-width:100vh;
+}
+
+.hero h1{
+    font-size: 3rem;
+    margin-bottom: 1.5rem;
+    letter-spacing: -0.1rem;
+}
+.hero p{
+    color: #64748b;
+    font-size: 1.5rem;
+    margin-bottom: 1.5rem;
+    line-height: 1.6;
+}
+
+/* input container */
+#shorten-box{
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    padding: 1rem;
+    border: 1.1rem solid #e2e8f0;
+    border-radius: 1.2rem;
+    box-shadow: 0 1.1rem rgba(0,0,0,0.04);
+
+ 
+}
+
+#shorten-box input{
+    flex: 1;
+    border: none;
+    outline: none;
+    padding: 1rem;
+    font-size: 1rem;
+}
+
+#shorten-box button {
+    border: none;
+    background: #2563eb;
+    color: white;
+    padding: 1rem 1.3rem;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 0.5rem;
+    transition: background 0.2s;
+}
+
+#shorten-box button:hover{
+    background: #1d4ed8;
+}
+
+#result {
+    margin-top: 2rem;
+    align-items: center;
+
+}
+
+
+.result-card{
+    margin-top: 2rem;
+    padding: 2rem;
+    background-color: white;
+    border: 0.3rem solid #e2e8f0;
+    text-align: left;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.04);
+}
+
+.result-card p{
+    margin-bottom: 1.2rem;
+    font-size: 1.5rem;
+    color:#64748b;
+}
+
+.result-link{
+    display: flex;
+    align-items: center;
+    /* width: 100%; */
+    justify-content: space-evenly;
+    gap: 1rem;
+    /* background-color: ; */
+    padding: 1rem;
+    border-radius: 1rem;
+    color: white;
+
+}
+.result-link a {
+    color: #2563eb;
+    text-decoration: none;
+    
+}
+
+.copy-btn {
+    border: none;
+    background: #eff6ff;
+    color: #2563eb;
+    padding: 10px 16px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: bold;
+    flex-shrink: 0;
+}
+
+.copy-message{
+    color: lightseagreen;
+}
+.copy-btn:hover {
+    background: #dbeafe;
+}
+
+.error-message {
+    color: #dc2626;
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+.success-message {
+    color: #16a34a;
+    margin-top: 12px;
+    font-size: 13px;
+}
+
+
+/* mobile responsive design */
+
+@media(max-width:600px){
+    .hero h1{
+        font-size: 1.8rem;
+    }
+
+    .hero p {
+        font-size: 1rem;
+    }
+
+    #shorten-box{
+        flex-direction: column;
+        
+    }
+    #shorten-box button {
+        width: 100%;
+        
+    }
+
+}
